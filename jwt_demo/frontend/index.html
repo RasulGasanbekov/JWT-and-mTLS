@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Authentication Demo - EduTrack Service Auth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> JWT Service Authentication</h1>
+            <p>Демонстрация аутентификации между фронтендом и бэкендом </p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="label">JWT Token Status:</span>
+                <span id="token-status" class="status-badge no-token">Нет токена</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Token Expires:</span>
+                <span id="token-expiry">—</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2> Шаг 1: Получить JWT токен</h2>
+            <p>Фронтенд автоматически запрашивает JWT у бэкенда (симуляция получения токена сервисом)</p>
+            <button id="getTokenBtn" class="btn btn-primary"> Получить JWT</button>
+            <div id="tokenDisplay" class="token-display hidden">
+                <strong>Токен получен:</strong>
+                <code id="tokenValue"></code>
+                <button id="copyTokenBtn" class="btn-small">📋 Копировать</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2> Шаг 2: Запрос к защищенному эндпоинту</h2>
+            <p>Отправка запроса с JWT в заголовке <code>Authorization: Bearer &lt;token&gt;</code></p>
+            <button id="fetchProtectedBtn" class="btn btn-success" disabled> Запросить защищенные данные</button>
+        </div>
+
+        <div class="card">
+            <h2> Шаг 3: Запрос к публичному эндпоинту (без JWT)</h2>
+            <p>Для сравнения — эндпоинт, который не требует аутентификации</p>
+            <button id="fetchPublicBtn" class="btn btn-secondary">🔓 Запросить публичные данные</button>
+        </div>
+
+        <div class="card">
+            <h2> Результаты запросов</h2>
+            <div id="responseArea" class="response-area">
+                <div class="placeholder">Нажмите на любую кнопку, чтобы увидеть ответ сервера...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2> Тестовые сценарии (для демонстрации преподавателю)</h2>
+            <div class="test-scenarios">
+                <button id="testValidTokenBtn" class="btn-test">✅ Тест: Валидный JWT</button>
+                <button id="testInvalidTokenBtn" class="btn-test">❌ Тест: Невалидный JWT</button>
+                <button id="testNoTokenBtn" class="btn-test">🚫 Тест: Без JWT</button>
+                <button id="clearResponsesBtn" class="btn-test">🗑️ Очистить</button>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
